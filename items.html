@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Items Donated - Charity Organization</title>
+  <style>
+    /* General Styles */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f9f9f9;
+      color: #333;
+    }
+
+    /* Navigation Bar */
+    .navbar {
+      display: flex;
+      justify-content: center;
+      background-color: black;
+      padding: 10px 0;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+    }
+
+    .navbar a {
+      color: white;
+      text-decoration: none;
+      padding: 0 15px;
+      font-size: 18px;
+    }
+
+    .navbar a:hover {
+      text-decoration: underline;
+    }
+
+    /* Main Content */
+    main {
+      max-width: 800px;
+      margin: 100px auto 20px; /* Ensures alignment and spacing below navbar */
+      padding: 20px;
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    main h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 24px;
+      color: black;
+    }
+
+    main input[type="text"] {
+      width: calc(100% - 110px); /* Leave space for the search button */
+      padding: 10px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      margin-bottom: 20px;
+    }
+
+    main button {
+      padding: 10px 20px;
+      background-color: green;
+      border: none;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    main button:hover {
+      background-color: green;
+    }
+
+    #donated-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    #donated-list li {
+      background-color: #f1f1f1;
+      padding: 15px;
+      margin-bottom: 10px;
+      border-radius: 5px;
+      box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    #donated-list li:last-child {
+      margin-bottom: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="navbar">s</a>
+    
+    <a href="home.html">Home</a>
+    <a href="login.html">Login</a>
+    <a href="donate.html">Donate
+    <a href="about.html">About Us</a>
+    <a href="items.html">Items Donated</a>
+    <a href="suggestion.html">Suggest</a>
+    <a href="faq.html">FAQ</a>
+  </div>
+
+  <main>
+    <h1>Items Donated</h1>
+    <div>
+      <input type="text" id="search-input" placeholder="Search donated items...">
+      <button id="search-button">Search</button>
+    </div>
+    <ul id="donated-list"></ul>
+  </main>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const donatedList = document.getElementById('donated-list');
+      const searchInput = document.getElementById('search-input');
+      const searchButton = document.getElementById('search-button');
+
+      // Retrieve donated items from localStorage
+      let donatedItems = JSON.parse(localStorage.getItem('donatedItems')) || [];
+
+      // Function to display items
+      function displayItems(items) {
+        donatedList.innerHTML = '';
+        items.forEach(item => {
+          const listItem = document.createElement('li');
+          listItem.textContent = `Name: ${item.name}, Email: ${item.email}, Amount: ${item.amount}, Item Type: ${item.itemType}, Item Description: ${item.itemDescription}`;
+          donatedList.appendChild(listItem);
+        });
+      }
+
+      // Update missing properties
+      donatedItems.forEach(item => {
+        if (!item.name) {
+          item.name = "Unknown";
+        }
+        if (!item.email) {
+          item.email = "Unknown";
+        }
+        if (!item.amount) {
+          item.amount = 0;
+        }
+        if (!item.itemType) {
+          item.itemType = "Unknown";
+        }
+        if (!item.itemDescription) {
+          item.itemDescription = "Unknown";
+        }
+      });
+
+      // Function to filter items based on itemType
+      function filterItems(query) {
+        return donatedItems.filter(item =>
+          item.itemType.toLowerCase().includes(query.toLowerCase())
+        );
+      }
+
+      // Event listener for the search button
+      searchButton.addEventListener('click', () => {
+        const query = searchInput.value.trim();
+        const filteredItems = filterItems(query);
+        displayItems(filteredItems);
+      });
+
+      // Display all items on initial load
+      displayItems(donatedItems);
+    });
+  </script>
+  
+</body>
+</html>

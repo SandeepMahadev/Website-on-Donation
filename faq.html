@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ - Donor Website</title>
+  <style>
+    /* General Styles */
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f8f9fa; /* Neutral background */
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Navigation Bar */
+    .navbar {
+        display: flex;
+        justify-content: center;
+        background-color: black;
+        padding: 10px 0;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 1000;
+    }
+
+    .navbar a {
+        color: white;
+        text-decoration: none;
+        padding: 0 15px;
+        font-size: 18px;
+    }
+
+    .navbar a:hover {
+        text-decoration: underline;
+    }
+
+    /* FAQ Section */
+    main {
+        max-width: 800px; /* Limits width for better readability */
+        margin: 120px auto; /* Centers content and adds spacing below navbar */
+        background-color: white;
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+        text-align: center;
+        color: #333;
+        margin-bottom: 20px;
+        font-size: 28px;
+    }
+
+    ul {
+        list-style-type: none;
+        padding: 0;
+    }
+
+    li {
+        margin-bottom: 20px;
+        border-bottom: 1px solid #ddd;
+        padding-bottom: 15px;
+    }
+
+    li:last-child {
+        border-bottom: none; /* Removes bottom border from the last item */
+    }
+
+    h3 {
+        color: black;
+        font-size: 20px;
+        margin-bottom: 10px;
+    }
+
+    p {
+        color: #555;
+        line-height: 1.6;
+        font-size: 16px;
+    }
+
+    /* Responsive Styles */
+    @media (min-width: 992px) {
+        h1 {
+            font-size: 32px;
+        }
+
+        h3 {
+            font-size: 22px;
+        }
+
+        p {
+            font-size: 18px;
+        }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header with Navbar -->
+  <header>
+    <div class="navbar">
+        <a href="home.html">Home</a>
+        <a href="login.html">Login</a>
+        <a href="donate.html">Donate</a>
+        <a href="about.html">About Us</a>
+        <a href="items.html">Items Donated</a>
+        <a href="suggestion.html">Suggest</a>
+        <a href="faq.html">FAQ</a>
+    </div>
+  </header>
+
+  <!-- Main FAQ Section -->
+  <main>
+    <h1>FAQ</h1>
+    <ul>
+      <li>
+        <h3>Q: How can I donate?</h3>
+        <p>A: You can donate by visiting our Donate page and filling out the donation form.</p>
+      </li>
+      <li>
+        <h3>Q: What items can I donate?</h3>
+        <p>A: We accept a wide range of items including clothes, food, books, toys, and electronics. If you have specific items to donate, please contact us for more information.</p>
+      </li>
+      <li>
+        <h3>Q: Can I donate money instead of items?</h3>
+        <p>A: Yes, we accept monetary donations as well. You can donate directly through our website or contact us for other donation options.</p>
+      </li>
+      <li>
+        <h3>Q: How will my donation be used?</h3>
+        <p>A: Your donation will be used to support our mission of empowering individuals  in need. This may include providing essential services, resources.</p>
+      </li>
+    </ul>
+  </main>
+</body>
+</html>
